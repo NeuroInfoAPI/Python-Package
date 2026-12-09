@@ -11,7 +11,7 @@ from .types import ScheduleData, ScheduleEntry, ScheduleStatus, TwitchLiveStream
 
 def is_live(stream: TwitchStreamState) -> TypeIs[TwitchLiveStreamState]:
     """``True`` when the stream is live. Type checkers then know the live-only keys
-    (``id``, ``viewerCount``, ``startedAt``, ``thumbnailUrl``) exist.
+    (``id``, ``viewerCount``, ``startedAt``, ``thumbnailUrl``, ``currentScheduleEntry``) exist.
 
     Same as ``stream["isLive"] is True``; a plain ``if stream["isLive"]:`` works at
     runtime but does not narrow the type.

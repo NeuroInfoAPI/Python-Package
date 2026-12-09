@@ -115,7 +115,8 @@ Client error codes: `NETWORK` (connection problem or timeout), `HTTP_ERROR` (non
 API error body), `INVALID_JSON`. All other codes come from the API.
 
 > **Typing tip:** use `utils.is_live(stream)` (or `stream["isLive"] is True`, not just
-> `if stream["isLive"]:`) so the editor knows live-only keys like `viewerCount` exist.
+> `if stream["isLive"]:`) so the editor knows live-only keys like `viewerCount` or
+> `currentScheduleEntry` exist.
 
 ## HTTP API Methods
 

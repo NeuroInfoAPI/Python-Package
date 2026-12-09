@@ -58,15 +58,21 @@ class TwitchOfflineStreamData(TypedDict):
 
 class TwitchLiveStreamState(StreamOnlineData):
     channel: Optional[TwitchChannel]
+    currentScheduleEntry: Optional[ScheduleEntry]
+    """Schedule entry the running stream belongs to, ``None`` for an unscheduled stream."""
+    nextScheduleEntry: Optional[ScheduleEntry]
+    """First upcoming ``normal``/``TBD`` entry, never the same as ``currentScheduleEntry``."""
 
 
 class TwitchOfflineStreamState(TwitchOfflineStreamData):
     channel: Optional[TwitchChannel]
+    nextScheduleEntry: Optional[ScheduleEntry]
+    """First upcoming ``normal``/``TBD`` entry."""
 
 
 TwitchStreamState = Union[TwitchLiveStreamState, TwitchOfflineStreamState]
 """Current stream state. Check ``stream["isLive"]`` and the live-only keys
-(``id``, ``viewerCount``, ``startedAt``, ``thumbnailUrl``) become available."""
+(``id``, ``viewerCount``, ``startedAt``, ``thumbnailUrl``, ``currentScheduleEntry``) become available."""
 
 
 class TwitchVod(TypedDict):
