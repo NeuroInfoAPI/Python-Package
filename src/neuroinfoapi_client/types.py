@@ -90,6 +90,45 @@ class TwitchVod(TypedDict):
     thumbnailUrl: str
 
 
+class TwitchArchivedVodAvailable(TwitchVod):
+    isAvailable: Literal[True]
+    """The VOD is still on Twitch."""
+
+
+class TwitchArchivedVodUnavailable(TwitchVod):
+    isAvailable: Literal[False]
+    """The VOD is no longer on Twitch, ``url`` and ``thumbnailUrl`` don't work anymore."""
+    unavailableSince: int
+    """When the VOD was first missing on Twitch (Unix timestamp in ms)."""
+
+
+TwitchArchivedVod = Union[TwitchArchivedVodAvailable, TwitchArchivedVodUnavailable]
+"""Last known VOD data from Twitch. It stays after Twitch deleted the VOD,
+so check ``vod["isAvailable"]`` before linking to it; ``unavailableSince`` only exists if it is ``False``."""
+
+
+class TwitchArchivedGame(StreamGame):
+    """Category of an archived stream; it lasts until the next one starts or the stream ends."""
+
+    startedAt: int
+    """When the stream switched to this category (Unix timestamp in ms)."""
+
+
+class TwitchArchivedStream(TypedDict):
+    """Stream of the main channel from ``GET /twitch/streams``."""
+
+    streamId: str
+    startedAt: int
+    endedAt: Optional[int]
+    """``None`` while the stream is live, or if the end is unknown."""
+    title: str
+    """Last title of the stream."""
+    games: List[TwitchArchivedGame]
+    """Categories of the stream, oldest first; the last one is the current/final category. Can be empty if unknown."""
+    vod: Optional[TwitchArchivedVod]
+    """``None`` if no VOD is known (yet)."""
+
+
 # ----- Schedule -----
 
 ScheduleStatus = Literal["auto_twitch", "auto_discord", "confirmed"]

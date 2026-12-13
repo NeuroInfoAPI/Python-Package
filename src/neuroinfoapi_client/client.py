@@ -15,6 +15,7 @@ import httpx
 from ._internal import DEFAULT_TIMEOUT, USER_AGENT, boot_check, create_client_urls, parse_api_error
 from .errors import NeuroApiError
 from .types import (
+    TwitchArchivedStream,
     BlogFeedData,
     LatestScheduleData,
     ScheduleData,
@@ -184,12 +185,32 @@ class NeuroInfoApiClient(_BaseClient):
         """Channels watched right now because a schedule entry takes place on them."""
         return self.request("/twitch/scheduleLinkedStreams")
 
+    def get_stream_archive(self, *, limit: Optional[int] = None, before: Optional[int] = None) -> List[TwitchArchivedStream]:
+        """Archived streams, newest first, with their VOD data. Requires an API token.
+
+        Pass the ``startedAt`` of the last stream as ``before`` to get the next page.
+        """
+        return self.request("/twitch/streams", {"limit": limit, "before": before})
+
+    def get_archived_stream(self, by: Literal["streamId", "vodId"], id: str) -> TwitchArchivedStream:
+        """An archived stream by its stream ID or the ID of its VOD
+        (e.g. from ``twitch.tv/videos/<vodId>``). Requires an API token."""
+        return self.request("/twitch/streams", {"vodId": id} if by == "vodId" else {"streamId": id})
+
     def get_all_vods(self) -> List[TwitchVod]:
-        """All Twitch VODs. Requires an API token."""
+        """Twitch VODs that are still available. Requires an API token.
+
+        Deprecated, use :meth:`get_stream_archive` instead.
+        """
+        warnings.warn("get_all_vods() is deprecated. Use get_stream_archive() instead.", DeprecationWarning, stacklevel=2)
         return self.request("/twitch/vods")
 
     def get_vod(self, id: str) -> TwitchVod:
-        """A VOD by stream ID. Requires an API token."""
+        """A VOD by stream ID, as long as it is still on Twitch. Requires an API token.
+
+        Deprecated, use :meth:`get_archived_stream` instead.
+        """
+        warnings.warn('get_vod() is deprecated. Use get_archived_stream("streamId", id) instead.', DeprecationWarning, stacklevel=2)
         return self.request("/twitch/vod", {"id": id})
 
     # ----- Schedule -----
@@ -312,12 +333,32 @@ class AsyncNeuroInfoApiClient(_BaseClient):
         """Channels watched right now because a schedule entry takes place on them."""
         return await self.request("/twitch/scheduleLinkedStreams")
 
+    async def get_stream_archive(self, *, limit: Optional[int] = None, before: Optional[int] = None) -> List[TwitchArchivedStream]:
+        """Archived streams, newest first, with their VOD data. Requires an API token.
+
+        Pass the ``startedAt`` of the last stream as ``before`` to get the next page.
+        """
+        return await self.request("/twitch/streams", {"limit": limit, "before": before})
+
+    async def get_archived_stream(self, by: Literal["streamId", "vodId"], id: str) -> TwitchArchivedStream:
+        """An archived stream by its stream ID or the ID of its VOD
+        (e.g. from ``twitch.tv/videos/<vodId>``). Requires an API token."""
+        return await self.request("/twitch/streams", {"vodId": id} if by == "vodId" else {"streamId": id})
+
     async def get_all_vods(self) -> List[TwitchVod]:
-        """All Twitch VODs. Requires an API token."""
+        """Twitch VODs that are still available. Requires an API token.
+
+        Deprecated, use :meth:`get_stream_archive` instead.
+        """
+        warnings.warn("get_all_vods() is deprecated. Use get_stream_archive() instead.", DeprecationWarning, stacklevel=2)
         return await self.request("/twitch/vods")
 
     async def get_vod(self, id: str) -> TwitchVod:
-        """A VOD by stream ID. Requires an API token."""
+        """A VOD by stream ID, as long as it is still on Twitch. Requires an API token.
+
+        Deprecated, use :meth:`get_archived_stream` instead.
+        """
+        warnings.warn('get_vod() is deprecated. Use get_archived_stream("streamId", id) instead.', DeprecationWarning, stacklevel=2)
         return await self.request("/twitch/vod", {"id": id})
 
     # ----- Schedule -----

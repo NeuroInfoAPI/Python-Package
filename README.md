@@ -124,8 +124,10 @@ API error body), `INVALID_JSON`. All other codes come from the API.
 | ---------------------------------------------------------------- | ------------------------------------------------------------------------- |
 | `get_current_stream()`                                           | Current Twitch stream state                                               |
 | `get_schedule_linked_streams()`                                  | Channels watched because of a schedule entry                              |
-| `get_all_vods()`                                                 | All Twitch VODs (**token required**)                                      |
-| `get_vod(id)`                                                    | A VOD by stream ID (**token required**)                                   |
+| `get_stream_archive(*, limit, before)`                           | Archived streams with their VOD data, paged (**token required**)          |
+| `get_archived_stream(by, id)`                                    | An archived stream by stream ID or VOD ID (**token required**)            |
+| `get_all_vods()`                                                 | Available Twitch VODs (**token required**, deprecated)                    |
+| `get_vod(id)`                                                    | A VOD by stream ID (**token required**, deprecated)                       |
 | `get_schedule(week, year=None)`                                  | Schedule for a specific week (**token required**)                         |
 | `get_latest_schedule()`                                          | Latest schedule                                                           |
 | `get_schedule_weeks()`                                           | Available schedule weeks grouped by year                                  |
