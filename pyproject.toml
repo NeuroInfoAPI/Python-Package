@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "neuroinfoapi-client"
-version = "2.12.1"
+version = "2.13.0"
 description = "Python client for NeuroInfoAPI: typed HTTP client (sync and async) and a WebSocket client with auto reconnect"
 readme = "README.md"
 license = "MIT"
